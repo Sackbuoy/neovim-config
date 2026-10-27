@@ -14,10 +14,12 @@ vim.lsp.enable({
   -- "lexical",
   "typescript-language-server",
   -- "typos",
+  "clangd",
   "hls",
   "zls",
   "kcl-ls",
-  "bash-language-server"
+  "bash-language-server",
+  "clojure_lsp"
 })
 
 vim.diagnostic.config({

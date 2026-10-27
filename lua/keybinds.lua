@@ -98,6 +98,11 @@ local keybinds = {
     cmd = "<cmd>lua vim.diagnostic.setloclist()<CR>",
     opts = { noremap = true, silent = true }
   },
+  ["<leader>Q"] = {
+    mode = "n",
+    cmd = "<cmd>lua vim.diagnostic.setloclist()<CR>",
+    opts = { noremap = true, silent = true }
+  },
 
   -- Open Remote in browser
   ["<leader>G"] = {

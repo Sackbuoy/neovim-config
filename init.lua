@@ -50,6 +50,7 @@ opt.completeopt = "menu,menuone,noselect"
 
 -- set leader
 g.mapleader = ' '
+g.maplocalleader = ','
 
 cmd.colorscheme('tokyonight')
 

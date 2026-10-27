@@ -80,6 +80,7 @@ require('plugins-config.oil')
 require('plugins-config.smart-splits')
 require('plugins-config.render-markdown')
 require('plugins-config.vim-test')
+require('plugins-config.conjure')
 require('plugins-config.reviewer-nvim')
 
 require('fidget').setup {}
