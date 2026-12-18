@@ -33,74 +33,74 @@
         webUISupport = true;
       };
 
-      myBinaries = [
-        pkgs-unstable.neovim
+      myBinaries =
+        [
+          pkgs-unstable.neovim
 
-        # Go
-        pkgs-unstable.gopls
-        pkgs-unstable.golangci-lint-langserver
-        pkgs-unstable.gotools
-        pkgs-unstable.gci # 0.13.6 ships in nixos-25.05 natively
-        pkgs-unstable.golangci-lint
-        pkgs-unstable.gofumpt
+          # Go
+          pkgs-unstable.gopls
+          pkgs-unstable.golangci-lint-langserver
+          pkgs-unstable.gotools
+          pkgs-unstable.gci # 0.13.6 ships in nixos-25.05 natively
+          pkgs-unstable.golangci-lint
+          pkgs-unstable.gofumpt
 
-        # C compiler (for treesitter parser compilation)
-        pkgs.gcc
+          # Rust
+          # NOTE: rust-analyzer and rustfmt live in profiles/rust.nix alongside rustc/cargo
+          # to avoid ABI mismatches — they must come from the same pkgs instance
 
-        # Rust
-        # NOTE: rust-analyzer and rustfmt live in profiles/rust.nix alongside rustc/cargo
-        # to avoid ABI mismatches — they must come from the same pkgs instance
+          # Python
+          pkgs.basedpyright
+          pkgs.black
+          pkgs.python313Packages.debugpy
 
-        # Python
-        pkgs.basedpyright
-        pkgs.black
-        pkgs.python313Packages.debugpy
+          # Terraform
+          pkgs.opentofu
+          pkgs.terraform-ls
 
-        # Terraform
-        pkgs.opentofu
-        pkgs.terraform-ls
+          # TypeScript/JavaScript
+          # NOTE: nodejs comes from profiles (web.nix), not bundled here to avoid conflicts
+          pkgs.typescript-language-server
 
-        # TypeScript/JavaScript
-        # NOTE: nodejs comes from profiles (web.nix), not bundled here to avoid conflicts
-        pkgs.typescript-language-server
+          # Angular
+          pkgs.angular-language-server
 
-        # Angular
-        pkgs.angular-language-server
+          # Bash
+          pkgs.bash-language-server
 
-        # Bash
-        pkgs.bash-language-server
+          # Lua
+          pkgs-26-05.emmylua-ls
+          pkgs-26-05.emmylua-formatter
 
-        # Lua
-        pkgs-26-05.emmylua-ls
-        pkgs-26-05.emmylua-formatter
+          # Helm
+          pkgs.helm-ls
 
-        # Helm
-        pkgs.helm-ls
+          # KCL
+          pkgs.kittycad-kcl-lsp
 
-        # KCL
-        pkgs.kittycad-kcl-lsp
+          # Nix
+          pkgs.alejandra
+          pkgs.nixd
 
-        # Nix
-        pkgs.alejandra
-        pkgs.nixd
+          # Protobuf
+          pkgs-unstable.buf
 
-        # Protobuf
-        pkgs-unstable.buf
+          # Haskell
+          # NOTE: haskell-language-server, ghc, cabal-install all live in profiles/haskell.nix
+          # HLS is compiled against a specific GHC ABI — they MUST come from the same pkgs instance
 
-        # Haskell
-        # NOTE: haskell-language-server, ghc, cabal-install all live in profiles/haskell.nix
-        # HLS is compiled against a specific GHC ABI — they MUST come from the same pkgs instance
+          # Zig
+          zls.packages.${system}.zls
 
-        # Zig
-        zls.packages.${system}.zls
+          pkgs-26-05.cue
 
-        pkgs-26-05.cue
-
-        # Tools
-        # NOTE: fd and ripgrep come from profiles (cli.nix) to avoid profile collisions
-        # If using nvim without profiles installed, add them back here
-        tree-sitter
-      ];
+          # Tools
+          # NOTE: fd and ripgrep come from profiles (cli.nix) to avoid profile collisions
+          # If using nvim without profiles installed, add them back here
+          tree-sitter
+        ]
+        # C compiler for treesitter parser compilation; macOS uses Xcode's clang
+        ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [pkgs.gcc];
     in {
       default = pkgs.symlinkJoin {
         name = "my-binaries";

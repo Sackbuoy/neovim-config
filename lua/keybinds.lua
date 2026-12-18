@@ -1,5 +1,5 @@
 local keybinds = {
-  ["<leader>r"] = {
+  ["<leader>R"] = {
     mode = "n",
     cmd = function ()
       vim.cmd("source " .. vim.fn.stdpath("config") .. "/init.lua")
@@ -83,16 +83,6 @@ local keybinds = {
     cmd = "<cmd>lua vim.diagnostic.open_float()<CR>",
     opts = { noremap = true, silent = true }
   },
-  ["[d"] = {
-    mode = "n",
-    cmd = "<cmd>lua vim.diagnostic.goto_prev()<CR>",
-    opts = { noremap = true, silent = true }
-  },
-  ["]d"] = {
-    mode = "n",
-    cmd = "<cmd>lua vim.diagnostic.goto_next()<CR>",
-    opts = { noremap = true, silent = true }
-  },
   ["<leader>q"] = {
     mode = "n",
     cmd = "<cmd>lua vim.diagnostic.setloclist()<CR>",
@@ -149,91 +139,113 @@ local keybinds = {
   -- Test Stuff
   ["<leader>tt"] = {
     mode = { "n" },
-    cmd = ":TestNearest<CR>",
+    cmd = ":Neotest run<CR>",
     opts = { noremap = true, silent = true }
   },
   ["<leader>tf"] = {
     mode = { "n" },
-    cmd = ":TestFile<CR>",
+    cmd = ":Neotest run file<CR>",
+    opts = { noremap = true, silent = true }
+  },
+  ["<leader>to"] = {
+    mode = { "n" },
+    cmd = ":Neotest output-panel<CR>",
     opts = { noremap = true, silent = true }
   },
 
-  -- reviewer-nvim
-  ["<leader>rs"] = {
-    mode = "n",
-    cmd = ":ReviewSelect<CR>",
-    opts = { noremap = true, silent = true, desc = "Review: select review" }
-  },
-  ["<leader>rd"] = {
-    mode = "n",
-    cmd = ":ReviewDescription<CR>",
-    opts = { noremap = true, silent = true, desc = "Review: go to description" }
-  },
-  ["<leader>rfs"] = {
-    mode = "n",
-    cmd = ":ReviewFileSelect<CR>",
-    opts = { noremap = true, silent = true, desc = "Review: select file" }
-  },
-  ["<leader>rfn"] = {
-    mode = "n",
-    cmd = ":ReviewFileNext<CR>",
-    opts = { noremap = true, silent = true, desc = "Review: next file" }
-  },
-  ["<leader>rfp"] = {
-    mode = "n",
-    cmd = ":ReviewFilePrev<CR>",
-    opts = { noremap = true, silent = true, desc = "Review: prev file" }
-  },
-  ["<leader>rft"] = {
-    mode = "n",
-    cmd = ":ReviewFileTargetVsplit<CR>",
-    opts = { noremap = true, silent = true, desc = "Review: open target-branch file" }
-  },
-  ["<leader>rds"] = {
-    mode = "n",
-    cmd = ":ReviewDiscussionSelect<CR>",
-    opts = { noremap = true, silent = true, desc = "Review: select discussion" }
-  },
-  ["<leader>rdo"] = {
-    mode = "n",
-    cmd = ":ReviewDiscussionOpen<CR>",
-    opts = { noremap = true, silent = true, desc = "Review: open discussion at cursor" }
-  },
-  ["<leader>rdn"] = {
-    mode = "n",
-    cmd = ":ReviewDiscussionNext<CR>",
-    opts = { noremap = true, silent = true, desc = "Review: next discussion" }
-  },
-  ["<leader>rdp"] = {
-    mode = "n",
-    cmd = ":ReviewDiscussionPrev<CR>",
-    opts = { noremap = true, silent = true, desc = "Review: prev discussion" }
-  },
-  ["<leader>rcs"] = {
-    mode = "n",
-    cmd = ":ReviewChangeSelect<CR>",
-    opts = { noremap = true, silent = true, desc = "Review: open discussion at cursor" }
-  },
-  ["<leader>rcn"] = {
-    mode = "n",
-    cmd = ":ReviewChangeNext<CR>",
-    opts = { noremap = true, silent = true, desc = "Review: next discussion" }
-  },
-  ["<leader>rcp"] = {
-    mode = "n",
-    cmd = ":ReviewChangePrev<CR>",
-    opts = { noremap = true, silent = true, desc = "Review: prev discussion" }
-  },
-  ["<leader>ra"] = {
-    mode = "n",
-    cmd = ":ReviewApprove<CR>",
-    opts = { noremap = true, silent = true, desc = "Review: approve" }
-  },
-  ["<leader>rx"] = {
-    mode = "n",
-    cmd = ":ReviewSubmit<CR>",
-    opts = { noremap = true, silent = true, desc = "Review: submit reply/comment" }
-  },
+       -- reviewer-nvim
+     -- the hot loop
+     ["]r"] = {
+       mode = "n",
+       cmd = ":ReviewNext<CR>",
+       opts = { noremap = true, silent = true, desc = "Review: next change (crosses files)" }
+     },
+     ["[r"] = {
+       mode = "n",
+       cmd = ":ReviewPrev<CR>",
+       opts = { noremap = true, silent = true, desc = "Review: prev change (crosses files)" }
+     },
+     ["<leader>rc"] = {
+       mode = "n",
+       cmd = ":ReviewComment<CR>",
+       opts = { noremap = true, silent = true, desc = "Review: comment at cursor" }
+     },
+     ["<leader>rv"] = {
+       mode = "n",
+       cmd = ":ReviewFileViewed<CR>",
+       opts = { noremap = true, silent = true, desc = "Review: toggle file viewed" }
+     },
+     ["]u"] = {
+       mode = "n",
+       cmd = ":ReviewFileNextUnviewed<CR>",
+       opts = { noremap = true, silent = true, desc = "Review: next unviewed file" }
+     },
+
+     -- pickers
+     ["<leader>rs"] = {
+       mode = "n",
+       cmd = ":ReviewSelect<CR>",
+       opts = { noremap = true, silent = true, desc = "Review: select review" }
+     },
+     ["<leader>rf"] = {
+       mode = "n",
+       cmd = ":ReviewFileSelect<CR>",
+       opts = { noremap = true, silent = true, desc = "Review: select file" }
+     },
+     ["<leader>rh"] = {
+       mode = "n",
+       cmd = ":ReviewChangeSelect<CR>",
+       opts = { noremap = true, silent = true, desc = "Review: select change (hunk)" }
+     },
+     ["<leader>rd"] = {
+       mode = "n",
+       cmd = ":ReviewDiscussionSelect<CR>",
+       opts = { noremap = true, silent = true, desc = "Review: select discussion" }
+     },
+
+     -- context
+     ["<leader>ro"] = {
+       mode = "n",
+       cmd = ":ReviewDescription<CR>",
+       opts = { noremap = true, silent = true, desc = "Review: go to description/overview" }
+     },
+     ["<leader>rt"] = {
+       mode = "n",
+       cmd = ":ReviewDiscussionOpen<CR>",
+       opts = { noremap = true, silent = true, desc = "Review: view discussion thread at cursor" }
+     },
+     ["<leader>rb"] = {
+       mode = "n",
+       cmd = ":ReviewFileTarget<CR>",
+       opts = { noremap = true, silent = true, desc = "Review: file before the review" }
+     },
+     ["<leader>rB"] = {
+       mode = "n",
+       cmd = ":ReviewFileTargetVsplit<CR>",
+       opts = { noremap = true, silent = true, desc = "Review: file before the review (vsplit)" }
+     },
+     ["]d"] = {
+       mode = "n",
+       cmd = ":ReviewDiscussionNext<CR>",
+       opts = { noremap = true, silent = true, desc = "Review: next discussion" }
+     },
+     ["[d"] = {
+       mode = "n",
+       cmd = ":ReviewDiscussionPrev<CR>",
+       opts = { noremap = true, silent = true, desc = "Review: prev discussion" }
+     },
+
+     -- finishing
+     ["<leader>ra"] = {
+       mode = "n",
+       cmd = ":ReviewApprove<CR>",
+       opts = { noremap = true, silent = true, desc = "Review: approve" }
+     },
+     ["<leader>rx"] = {
+       mode = "n",
+       cmd = ":ReviewSubmit<CR>",
+       opts = { noremap = true, silent = true, desc = "Review: submit reply/comment" }
+     },
 }
 
 local set_keybinds = function (keys)

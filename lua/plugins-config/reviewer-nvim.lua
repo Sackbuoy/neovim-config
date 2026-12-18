@@ -15,3 +15,12 @@ require('reviewer-nvim').setup({
     deletion_sign_hl = { link = "DiffDelete" }
   }
 })
+
+require("lualine").setup({
+  sections = {
+    lualine_x = {
+      function() return require("reviewer-nvim").statusline() end,
+      "encoding", "fileformat", "filetype", -- keep whatever you already have
+    },
+  },
+})
