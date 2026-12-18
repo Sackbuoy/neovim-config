@@ -29,6 +29,10 @@
       pkgs-26-05 = nixpkgs-26-05.legacyPackages.${system};
       pkgs-unstable = nixpkgs-unstable.legacyPackages.${system};
 
+      tree-sitter = pkgs-unstable.tree-sitter.override {
+        webUISupport = true;
+      };
+
       myBinaries = [
         pkgs-unstable.neovim
 
@@ -50,6 +54,7 @@
         # Python
         pkgs.basedpyright
         pkgs.black
+        pkgs.python313Packages.debugpy
 
         # Terraform
         pkgs.opentofu
@@ -94,7 +99,7 @@
         # Tools
         # NOTE: fd and ripgrep come from profiles (cli.nix) to avoid profile collisions
         # If using nvim without profiles installed, add them back here
-        pkgs.tree-sitter # 0.25.3 in nixos-25.05, compatible with rustc 1.86.0
+        tree-sitter
       ];
     in {
       default = pkgs.symlinkJoin {
