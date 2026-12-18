@@ -157,12 +157,12 @@ local keybinds = {
      -- the hot loop
      ["]r"] = {
        mode = "n",
-       cmd = ":ReviewNext<CR>",
+       cmd = ":ReviewChangeNext<CR>",
        opts = { noremap = true, silent = true, desc = "Review: next change (crosses files)" }
      },
      ["[r"] = {
        mode = "n",
-       cmd = ":ReviewPrev<CR>",
+       cmd = ":ReviewChangePrev<CR>",
        opts = { noremap = true, silent = true, desc = "Review: prev change (crosses files)" }
      },
      ["<leader>rc"] = {
