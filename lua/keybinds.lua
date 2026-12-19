@@ -209,11 +209,6 @@ local keybinds = {
        cmd = ":ReviewDescription<CR>",
        opts = { noremap = true, silent = true, desc = "Review: go to description/overview" }
      },
-     ["<leader>rt"] = {
-       mode = "n",
-       cmd = ":ReviewDiscussionOpen<CR>",
-       opts = { noremap = true, silent = true, desc = "Review: view discussion thread at cursor" }
-     },
      ["<leader>rb"] = {
        mode = "n",
        cmd = ":ReviewFileTarget<CR>",
