@@ -77,6 +77,8 @@ vim.call('plug#begin', '~/.config/nvim/plugged')
   Plug('nvim-neotest/neotest')
 
   Plug('nvim-lualine/lualine.nvim')
+
+  Plug('Sackbuoy/reviewer-nvim', { ['do'] = './build.sh' })
 vim.call('plug#end')
 
 require('plugins-config.treesitter')
